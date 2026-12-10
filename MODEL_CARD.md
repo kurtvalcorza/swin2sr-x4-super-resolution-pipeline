@@ -98,7 +98,7 @@ At deployment the inputs come from whatever produced the user's small image — 
 
 ###### Environment
 
-**Operating environment.** The package targets Python 3.12 with `torch==2.14.0`, `transformers==4.57.6`, `safetensors==0.8.0`, `huggingface-hub==0.36.2`, `numpy==2.5.3` and `pillow==11.3.0`. Inference runs in float32. CUDA is used automatically when visible; otherwise the CPU is used. The tutorial notebook needs a Linux x86_64 runtime because its hash-locked environment is built from manylinux wheels.
+**Operating environment.** The package targets Python 3.12 with `torch==2.14.0`, `transformers==5.20.2`, `safetensors==0.8.0`, `huggingface-hub==1.32.0`, `numpy==2.5.3` and `pillow==13.0.0`. Inference runs in float32. CUDA is used automatically when visible; otherwise the CPU is used. The tutorial notebook needs a Linux x86_64 runtime because its hash-locked environment is built from manylinux wheels.
 
 The compute cost of this architecture was measured on a 4-vCPU Linux host in float32 with randomly initialised weights, which have the same cost as trained weights. One forward pass took 3.2 s for an 80 px input, 4.6 s for 128 px, 28.7 s for 256 px and 184.1 s for 512 px. The 512 px measurement is why `MAX_INPUT_SIDE` is 256. No GPU timing has been measured.
 
