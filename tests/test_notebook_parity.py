@@ -73,7 +73,7 @@ def test_par2_carried_lock_is_the_committed_lock_and_pins_pyproject(notebook):
     assert files[TEMPLATE["lock"]] == lock_text
     build.check_lock(build._pins(ROOT), lock_text)  # every direct pin at its version, every entry hashed
     locked = build.lock_packages(lock_text)
-    assert locked["torch"] == "2.14.0" and locked["transformers"] == "4.57.6"
+    assert locked["torch"] == "2.14.0" and locked["transformers"] == "5.20.2"
     header = lock_text.splitlines()[1]
     assert "--generate-hashes" in header and "--only-binary :all:" in header and "x86_64-manylinux" in header
 
