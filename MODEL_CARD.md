@@ -19,7 +19,7 @@ date_published_source: "Month of the upstream release of the Swin2SR classical-S
 > ⚠️ **Provided for research, training, and evaluation purposes only.** Model weights are redistributed unmodified under their upstream license, which controls your use, including any commercial use or redistribution; the accompanying code and notebooks are released under this repository's license. All of it is supplied **"as is"**, without warranty of any kind, and has not been validated for production, clinical, or safety-critical use. Running the notebooks downloads third-party weights and datasets governed by their own licenses and consumes compute on your own Colab/Kaggle account. To the maximum extent permitted by law, the maintainers of this repository and the DIMER platform accept no liability for any damages arising from their use. Hosting implies no affiliation with or endorsement by the original authors.
 
 > [!IMPORTANT]
-> **The snapshot is pinned** to commit `c69ef3e`, with every file's size and SHA-256 recorded and checked before any load. No result in this card was produced with the real weights yet.
+> **The snapshot is pinned** to commit `c69ef3e`, with every file's size and SHA-256 recorded and checked before any load. The values under Performance Measures were produced with these weights.
 
 ---
 
@@ -142,7 +142,7 @@ A deployment that wants an acceptance rule — for example a minimum `psnr_y` ga
 
 ###### Approaches to uncertainty and variability
 
-The tutorial estimates each measure on one fixed set of 24 image pairs in one deterministic pass. It reports the mean over images, and for the model-minus-bicubic difference a percentile bootstrap interval over images (2,000 resamples, seed 0) with the win count. The interval describes image-to-image spread within this sample only. It is not a population confidence interval and does not cover other image sources or degradations. No result has been produced with the real weights yet.
+The tutorial estimates each measure on one fixed set of 24 image pairs in one deterministic pass. It reports the mean over images, and for the model-minus-bicubic difference a percentile bootstrap interval over images (2,000 resamples, seed 0) with the win count. The interval describes image-to-image spread within this sample only. It is not a population confidence interval and does not cover other image sources or degradations.
 
 The sample construction is deterministic: the photographs are pinned by SHA-256, the crops are centred, the bicubic pairing has no randomness and the synthetic scene uses seed `SYNTHETIC_SEED = 20260926`. Inference has no sampling and no dropout. Remaining run-to-run variability comes from floating-point kernel selection on different CPUs and GPUs and from the uint8 rounding at the output. A fixed input on fixed hardware is repeatable, but bitwise identity across machines is not guaranteed.
 
@@ -223,7 +223,7 @@ The following uses are prohibited even where the model would work:
 
 ## Runtime and verification records
 
-Static checks — unit tests, the notebook parity check and `tools/validate_release_assets.py` — run in CI and are not execution evidence. The records below are the executions performed so far.
+Static checks — unit tests, the notebook parity check and `tools/validate_release_assets.py` — run in CI and are not execution evidence. The records below are the executions up to 2026-10-05; the later hosted runs, up to 2026-12-11 with `transformers 5.20.2` (every printed metric equal), are in `docs/release-verification.md`.
 
 - **Date:** 2026-10-05
 - **Subject:** `tutorials/swin2sr_x4_super_resolution_colab.ipynb`, blob `caa2969` at commit `bec3d3e`, with the pinned snapshot
