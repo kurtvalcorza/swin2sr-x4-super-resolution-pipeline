@@ -225,6 +225,20 @@ def validate_inputs(images: Any, *, names: Sequence[str] | None = None) -> dict[
 # ---------------------------------------------------------------------------------------------------------
 
 
+def load_image_processor(location: str | Path, **kwargs: Any) -> Any:
+    """Load the snapshot's image processor on the PIL backend, the only one transformers 4.x has.
+
+    On 5.x ``Swin2SRImageProcessor`` is the torchvision backend wherever torchvision is installed and the PIL one
+    elsewhere, as in this package's pinned environment. The torchvision rescale rounds differently (pixel_values up
+    to 6e-8 apart, a few output bytes off by one), so the PIL class is named and the result does not depend on
+    whether torchvision is installed.
+    """
+    import transformers
+
+    name = "Swin2SRImageProcessor" if transformers.__version__.startswith("4.") else "Swin2SRImageProcessorPil"
+    return getattr(transformers, name).from_pretrained(str(location), **kwargs)
+
+
 @dataclass
 class Swin2SRX4Pipeline:
     """4x single-image super-resolution over the pinned Swin2SR classical-SR checkpoint."""
@@ -245,11 +259,11 @@ class Swin2SRX4Pipeline:
         weight_sha256 = next(e["sha256"] for e in entries if e["path"] == WEIGHT_FILE)
 
         import torch
-        from transformers import Swin2SRForImageSuperResolution, Swin2SRImageProcessor
+        from transformers import Swin2SRForImageSuperResolution
 
         resolved = device or ("cuda:0" if torch.cuda.is_available() else "cpu")
         kwargs = {"local_files_only": True, "trust_remote_code": False}
-        processor = Swin2SRImageProcessor.from_pretrained(str(root), **kwargs)
+        processor = load_image_processor(root, **kwargs)
         model = Swin2SRForImageSuperResolution.from_pretrained(str(root), use_safetensors=True, **kwargs)
         return cls.from_components(model, processor, resolved, weight_sha256=weight_sha256)
 

@@ -34,7 +34,7 @@ Standalone contract:
 - automatic sample artifact: N/A (no artifact is produced or consumed)
 - BYOD required by capability: yes
 - BYOD implemented: yes (hr and lr modes, upload or path)
-- Run all clean runtime: yes (Colab T4, 2026-10-09, blob `a63fdd43`, fresh session)
+- Run all clean runtime: yes (Colab T4, 2026-12-11, current blob `312aaf12`, fresh session, Colab CLI sequential execution, not a browser Run all; earlier: 2026-10-09, blob `a63fdd43`)
 
 Stages:
 - validation: notebook-local; exercised on CPU with a tiny model
@@ -45,10 +45,27 @@ Stages:
 - BYOD positive/negative validation: exercised on CPU with a tiny model; not yet in a hosted runtime
 
 Execution evidence:
-- hosted runtime: Google Colab T4 (2026-10-05 blob `caa2969`, not strictly fresh; 2026-10-09 blob `a63fdd43`, fresh session)
+- hosted runtime: Google Colab T4 (2026-10-05 blob `caa2969`, not strictly fresh; 2026-10-09 blob `a63fdd43`, fresh session; 2026-12-11 current blob `312aaf12`, transformers 5.20.2, fresh session)
 ```
 
 ## Recorded executions
+
+### 2026-12-11 — Google Colab T4, fresh session, default path of the transformers 5.20.2 blob
+
+- **Date:** 2026-12-11 (05:38:10 UTC start)
+- **Subject:** `tutorials/swin2sr_x4_super_resolution_colab.ipynb`, blob `312aaf12156f4fdb7c9884bf550113119a7ad426` at commit `5b7ec43` (branch `deps/transformers-5.20.2`; transformers 5.20.2, huggingface-hub 1.32.0; `NOTEBOOK_SOURCE.revision` `8d43e69`). This is the current blob. Every code-cell source of the executed copy equals the committed blob's.
+- **Executor:** Colab CLI sequential execution (`colab exec -f`, not a browser Run all; the CLI version is not recorded in `exec.log` or `run_summary.json`) on a fresh Colab Tesla T4 VM (session `suite-swin2sr-5b7ec43-54ff`, VM released after the run); kernel CPython 3.13.18.
+- **Runtime:** stage environment built by the notebook: CPython 3.12.12 managed by `uv`, the 58-package lock, `torch 2.14.0+cu130`, `transformers 5.20.2`, `numpy 2.5.3`, `pillow 13.0.0`; device `cuda:0`; `environment_reused` False (first build in this runtime), setup 73 s.
+- **Procedure:** default fields (`RUN_ACTIVITY = False`, `USE_BYOD = False`, `NEW_RUN_DIRECTORY = False`).
+- **Observed result:** **PASSED — one pass, no restart, 0 errors**; 9/9 code cells in order (`exec.log`); 137.7 s session wall.
+  - Section 3: four snapshot files verified at `c69ef3e2d2ac5777ff4a9f2f5afcd86d20604b7e` (2.5 s).
+  - Section 4: 27 photographs verified, 24 pairs, five refusal probes rejected (9.9 s).
+  - Section 5 (0.16 s per image): Y-PSNR nearest 26.7177, bicubic 28.1487, model 30.8417 dB; Y-SSIM 0.7364, 0.7879, 0.8616; RGB PSNR 25.3368, 26.7813, 29.446 dB; model minus bicubic +2.693 dB PSNR-Y (95 % bootstrap 2.0923 to 3.3513), 24/24 wins; +0.0737 SSIM-Y (0.0581 to 0.0932), 24/24 (24.8 s).
+  - Section 6: four reference-free inputs upscaled with per-image padding and provenance; every listed output written (8.7 s).
+  - Sections 7 and 8: skipped (optional, off).
+- **Compared with the 2026-10-09 run** (blob `a63fdd43`, `transformers 4.57.6`, `pillow 11.3.0`), line by line over the printed outputs: every printed metric is equal. The differences are timings, free disk space, the run directory, the environment and version lines (the lock grew from 45 to 58 packages) and the `pad_size` deprecation notice, which transformers 5.20.2 no longer prints.
+- **Evidence:** `docs/execution-evidence/2026-12-11-5b7ec43/`: executed notebook (SHA-256 `09277d21aea5a47ea44ff350b39c1a6783ef9290c65b050efe06d2da8144a889`, equal to `executed_sha256` in the summary), `run_summary.json` (SHA-256 `680bd0f43428638fecc9efab26d044e4272f60ae39b6533e82d43b86a520fb8a`), `exec.log` (SHA-256 `62be56140c905cf417cf83856dab58a02276bb6fc8759d17da02a358a29dc38c`).
+- **Not exercised on transformers 5.20.2:** the REL12 BYOD journey (accepted `hr` and `lr` inputs and the rejected oversized `lr` input) and the Section 7 activity on a hosted runtime, and a browser Run all; the status stays Candidate (REL14).
 
 ### 2026-10-09 — Google Colab T4, fresh session, default `Run all` of the review-fix blob
 

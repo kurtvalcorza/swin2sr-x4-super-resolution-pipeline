@@ -9,4 +9,4 @@
 - Upstream weight licence: Apache-2.0.
 - DIMER hosting: Apache-2.0 permits use, modification, distribution and commercial use subject to preservation of the licence and notices. The Git repository does not vendor the checkpoint (`weights/**/*.safetensors` and `*.bin` are git-ignored); DIMER may mirror the pinned SafeTensors snapshot in its model store under the upstream licence.
 - Fresh clone: `stage_missing_files(allow_download=True)` fetches only the manifest-listed files absent on disk, at the pinned revision; `verify_snapshot()` then checks every file before any load.
-- Loader trust boundary: Transformers `Swin2SRForImageSuperResolution` / `Swin2SRImageProcessor` with `trust_remote_code=False`, `local_files_only=True` and `use_safetensors=True`, from the verified directory.
+- Loader trust boundary: Transformers `Swin2SRForImageSuperResolution` / `Swin2SRImageProcessor` (on transformers 5.x its PIL backend, `Swin2SRImageProcessorPil`) with `trust_remote_code=False`, `local_files_only=True` and `use_safetensors=True`, from the verified directory.
