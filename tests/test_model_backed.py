@@ -49,7 +49,7 @@ def test_upscale_contract(tiny, size):
 
 def test_processor_padding_equals_the_reported_padding(tmp_path, pinned):
     snap = write_tiny_snapshot(tmp_path / "snap")
-    processor = transformers.Swin2SRImageProcessor.from_pretrained(str(snap))
+    processor = pipeline_module.load_image_processor(snap, local_files_only=True)
     for size in [(80, 80), (100, 76), (8, 8)]:
         pixel_values = processor(images=textured(size), return_tensors="pt")["pixel_values"]
         right, bottom = window_padding(*size)
